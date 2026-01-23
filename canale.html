@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="display-5">{{ canale['nome'] }}</h1>
+        <span class="badge bg-danger">{{ canale['categoria'] }}</span>
+        <span class="text-muted ms-2">{{ canale['numero_iscritti'] }} iscritti</span>
+    </div>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Torna alla Home</a>
+</div>
+
+<hr>
+
+<div class="row">
+    <!-- Lista Video -->
+    <div class="col-md-8">
+        <h3>Video Caricati</h3>
+        {% if video_list|length == 0 %}
+            <div class="alert alert-info">Nessun video presente in questo canale.</div>
+        {% else %}
+            <div class="list-group">
+            {% for video in video_list %}
+                <div class="list-group-item d-flex gap-3 py-3">
+                    <img src="{{ video['immagine'] }}" alt="thumb" width="160" height="90" class="rounded bg-secondary" style="object-fit: cover;">
+                    <div class="d-flex gap-2 w-100 justify-content-between">
+                        <div>
+                            <h5 class="mb-0">{{ video['titolo'] }}</h5>
+                            <p class="mb-0 opacity-75">Durata: {{ video['durata'] }} secondi</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Form Aggiungi Video -->
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm bg-light">
+            <h5>Carica Video</h5>
+            <form action="{{ url_for('aggiungi_video', canale_id=canale['id']) }}" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Titolo Video</label>
+                    <input type="text" name="titolo" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Durata (secondi)</label>
+                    <input type="number" name="durata" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">URL Immagine / Nome File</label>
+                    <input type="text" name="immagine" class="form-control" placeholder="es. https://..." value="https://placehold.co/600x400">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Carica Video</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

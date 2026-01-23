@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <!-- Colonna Sinistra: Lista Canali -->
+    <div class="col-md-8">
+        <h2>Canali Iscritti</h2>
+        <div class="row">
+            {% for canale in canali %}
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ canale['nome'] }}</h5>
+                        <p class="card-text text-muted">
+                            Categoria: <span class="badge bg-secondary">{{ canale['categoria'] }}</span><br>
+                            Iscritti: {{ canale['numero_iscritti'] }}
+                        </p>
+                        <a href="{{ url_for('dettaglio_canale', canale_id=canale['id']) }}" class="btn btn-outline-danger w-100">Vai al Canale</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Colonna Destra: Form Crea Canale -->
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm bg-white">
+            <h4>Crea Nuovo Canale</h4>
+            <form action="{{ url_for('crea_canale') }}" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Nome Canale</label>
+                    <input type="text" name="nome" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Numero Iscritti</label>
+                    <input type="number" name="numero_iscritti" class="form-control" value="0">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Categoria</label>
+                    <input type="text" name="categoria" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Crea Canale</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
